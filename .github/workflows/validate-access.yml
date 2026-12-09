@@ -1,0 +1,232 @@
+name: Kazene Access Bridge Validation
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-access-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-access:
+
+    name: Validate Kazene Access Bridge
+
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 10
+
+    env:
+      PYTHONUTF8: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONUNBUFFERED: "1"
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+
+    steps:
+
+      # ========================================
+      # 1. Checkout Repository
+      # ========================================
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      # ========================================
+      # 2. Setup Python
+      # ========================================
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      # ========================================
+      # 3. Environment Information
+      # ========================================
+
+      - name: Show environment information
+        run: |
+          python --version
+          python -m pip --version
+
+      # ========================================
+      # 4. Install Validation Dependencies
+      # ========================================
+
+      - name: Install validation dependencies
+        run: |
+          python -m pip install \
+            "jsonschema[format]>=4.23,<5" \
+            "PyYAML>=6,<7"
+
+      # ========================================
+      # 5. Verify Dependencies
+      # ========================================
+
+      - name: Check installed dependencies
+        run: |
+          python -m pip check
+
+      # ========================================
+      # 6. Verify Required Files
+      # ========================================
+
+      - name: Check required specification files
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          required_files=(
+            "README.md"
+            "spec/royalty-os-v3.0-core-spec.yaml"
+            "spec/access-bridge-v0.1.md"
+            "spec/access-layer-v3.1.md"
+            "spec/semantic-integrity-v0.1.md"
+            ".well-known/kazene-access.json"
+            "schema/kazene-access.schema.json"
+            "examples/robots.txt"
+            "examples/valid-manifest.json"
+            "examples/policy-conflict.json"
+            "examples/invalid-manifest.json"
+            "observations/RE-EXP-001.yaml"
+            "scripts/validate_access.py"
+          )
+
+          missing=0
+
+          for file in "${required_files[@]}"; do
+            if [[ -f "$file" ]]; then
+              echo "[PASS] $file"
+            else
+              echo "[FAIL] Missing file: $file"
+              missing=1
+            fi
+          done
+
+          if [[ "$missing" -ne 0 ]]; then
+            echo "Required file validation failed."
+            exit 1
+          fi
+
+          echo "All required files are present."
+
+      # ========================================
+      # 7. Python Syntax Validation
+      # ========================================
+
+      - name: Validate Python syntax
+        run: |
+          python -m py_compile scripts/validate_access.py
+
+      # ========================================
+      # 8. Run Reference Validator
+      # ========================================
+
+      - name: Run Kazene Access Bridge validator
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          mkdir -p validation-results
+
+          python scripts/validate_access.py \
+            2>&1 | tee validation-results/access-validation.log
+
+      # ========================================
+      # 9. Preserve Validation Report
+      # ========================================
+
+      - name: Upload validation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kazene-access-validation-report
+          path: validation-results/access-validation.log
+          if-no-files-found: ignore
+          retention-days: 14
+
+      # ========================================
+      # 10. Success Summary
+      # ========================================
+
+      - name: Write success summary
+        if: success()
+        shell: bash
+        run: |
+          cat >> "$GITHUB_STEP_SUMMARY" <<'EOF'
+          # Kazene Access Bridge Validation
+
+          **Result: PASS**
+
+          All required workflow steps and implemented
+          reference validation tests passed.
+
+          ## Validation Scope
+
+          - Required specification files
+          - Python syntax
+          - JSON Schema meta-validation
+          - Public access manifest
+          - Positive manifest fixture
+          - Policy conflict fixture
+          - Invalid manifest rejection
+          - Logical consistency
+          - Permission evaluation
+          - Conditional authorization
+          - Mutation testing
+          - Bounded lineage inspection
+          - Observation record consistency
+          - Robots exclusion example
+
+          ## Implementation Boundaries
+
+          | Capability | Status |
+          |---|---|
+          | Local reference validation | Passed |
+          | Simulated permission evaluation | Tested |
+          | Actual publisher authority | Not verified |
+          | General semantic verification | Not performed |
+          | External AI compliance | Not verified |
+          | Operational interoperability | Not verified |
+          | Monetary settlement | Not implemented |
+
+          Passing this workflow does not establish
+          complete KAB or Royalty OS conformance.
+
+          Kazene Royalty OS v3.1 — Experimental Specification
+          EOF
+
+      # ========================================
+      # 11. Failure Summary
+      # ========================================
+
+      - name: Write failure summary
+        if: failure()
+        shell: bash
+        run: |
+          cat >> "$GITHUB_STEP_SUMMARY" <<'EOF'
+          # Kazene Access Bridge Validation
+
+          **Result: FAIL**
+
+          One or more required validation steps failed.
+
+          Review the workflow logs and validation report
+          to identify the failing condition.
+
+          An invalid or incomplete validation result
+          must not be represented as verified conformance.
+
+          No external resource utilization, tracking,
+          payment, or monetary settlement is authorized
+          by this workflow.
+
+          Kazene Royalty OS v3.1 — Experimental Specification
+          EOF
