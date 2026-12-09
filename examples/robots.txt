@@ -1,0 +1,155 @@
+# Kazene Royalty OS v3.1
+# Example Robots Exclusion Policy
+# Version: 0.1.0
+# Status: Experimental
+#
+# This file is an illustrative deployment example.
+# It is not an active domain-root robots.txt file.
+#
+# --------------------------------------------------
+# 1. Crawler Access Policy
+# --------------------------------------------------
+
+User-agent: *
+Allow: /
+
+# --------------------------------------------------
+# 2. Kazene Access Bridge
+# --------------------------------------------------
+#
+# Machine-readable knowledge utilization policy:
+#
+# Manifest:
+# https://raw.githubusercontent.com/SamuraiWriter7/kazene-royalty-os-v3/main/.well-known/kazene-access.json
+#
+# Repository:
+# https://github.com/SamuraiWriter7/kazene-royalty-os-v3
+#
+# Protocol: Kazene Access Bridge
+# Protocol Version: 0.1.0
+# Parent System: Kazene Royalty OS v3.1
+#
+# The manifest describes:
+#
+# - Resource identification
+# - Access permissions
+# - Utilization conditions
+# - Semantic integrity requirements
+# - Origin and lineage information
+# - Trace requirements
+# - Internal accounting conditions
+#
+# These comments are informational.
+# They are not standard robots.txt directives.
+#
+# --------------------------------------------------
+# 3. Separation of Access and Utilization
+# --------------------------------------------------
+#
+# Crawler accessibility does not automatically
+# authorize every form of knowledge utilization.
+#
+# robots.txt describes crawler access preferences.
+#
+# The Kazene Access Manifest describes declared
+# knowledge utilization policies.
+#
+# Participating KAB clients should evaluate
+# applicable permissions before utilization.
+#
+# Permission states:
+#
+#   allow
+#   deny
+#   conditional
+#   undefined
+#
+# Execution decisions:
+#
+#   permit
+#   block
+#   defer
+#
+# Unknown permissions must not be interpreted
+# as automatic authorization under KAB.
+#
+# --------------------------------------------------
+# 4. Semantic Integrity
+# --------------------------------------------------
+#
+# Participating clients should preserve:
+#
+# - Source attribution
+# - Relevant context
+# - Origin references
+# - Specification maturity
+# - Uncertainty
+# - Separation of source statements and interpretation
+#
+# Independent criticism, verification, interpretation,
+# and derivation remain permitted under applicable
+# legal and licensing conditions.
+#
+# Semantic integrity does not require agreement
+# with the original author.
+#
+# --------------------------------------------------
+# 5. Origin and Trace
+# --------------------------------------------------
+#
+# Origin preservation is requested.
+#
+# External tracking infrastructure is not implemented.
+# Automatic log submission is not required.
+#
+# No public disclosure of private user identities
+# or confidential reasoning traces is required.
+#
+# --------------------------------------------------
+# 6. Economic Boundary
+# --------------------------------------------------
+#
+# Q-Coin is an internal accounting unit.
+#
+# Q-Coin is:
+#
+# - Non-convertible
+# - Non-transferable
+# - Non-tradable
+# - Not a cryptocurrency
+# - Not an external payment instrument
+#
+# External payment: Not implemented
+# Monetary settlement: Not implemented
+# Automatic charges: Disabled
+#
+# Access to this resource does not, by itself,
+# create a monetary obligation.
+#
+# --------------------------------------------------
+# 7. License
+# --------------------------------------------------
+#
+# Kazene Royalty OS Core Preservation License v1.0
+#
+# https://github.com/SamuraiWriter7/kazene-royalty-os-v3/blob/main/LICENSE-KAZENE-ROYALTY-CORE.md
+#
+# The access manifest does not independently
+# override existing licenses or statutory rights.
+#
+# --------------------------------------------------
+# 8. Deployment Notice
+# --------------------------------------------------
+#
+# Repository placement does not establish
+# domain-root robots.txt deployment.
+#
+# The experimental Kazene Access Manifest is not
+# a formally registered robots.txt extension.
+#
+# External AI discovery, policy compliance,
+# and operational interoperability remain unverified.
+#
+# --------------------------------------------------
+# End of Example
+# --------------------------------------------------
