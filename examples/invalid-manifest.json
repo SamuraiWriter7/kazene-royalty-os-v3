@@ -1,0 +1,277 @@
+{
+  "protocol": "Kazene Access Bridge",
+  "version": "0.1.0",
+  "policy_revision": 1,
+  "parent_system": {
+    "name": "Kazene Royalty OS",
+    "version": "3.1.0",
+    "access_layer_version": "3.1.0",
+    "semantic_integrity_version": "0.1.0"
+  },
+  "status": "experimental",
+  "resource": {
+    "id": "invalid-resource-id",
+    "name": "Invalid Knowledge Resource",
+    "type": "concept-specification",
+    "version": "1.0.0",
+    "uri": "https://example.org/resources/invalid",
+    "maturity": "prototype",
+    "languages": [
+      "ja",
+      "en"
+    ]
+  },
+  "publisher": {
+    "id": "example:publisher-invalid",
+    "name": "Invalid Manifest Test Publisher",
+    "type": "author",
+    "uri": "https://example.org/publishers/invalid",
+    "authority_status": "unverified"
+  },
+  "scope": {
+    "resource_ids": [
+      "urn:uuid:8a13c2e1-764b-4fd2-9a31-5e21b814c701"
+    ],
+    "resource_versions": [
+      "1.0.0"
+    ],
+    "included_paths": [
+      "README.md",
+      "../private/"
+    ],
+    "excluded_paths": [
+      "examples/",
+      "scripts/",
+      ".github/"
+    ],
+    "third_party_content_included": true,
+    "unrelated_resources_included": true
+  },
+  "permissions": {
+    "view": {
+      "state": "approved"
+    },
+    "summarize": {
+      "state": "conditional",
+      "conditions": []
+    },
+    "quote": {
+      "state": "conditional",
+      "conditions": [
+        {
+          "type": "attribution_required",
+          "value": "true"
+        },
+        {
+          "type": "maximum_quote_characters",
+          "value": -100
+        }
+      ]
+    },
+    "embed": {
+      "state": "undefined"
+    },
+    "external_response": {
+      "state": "conditional"
+    },
+    "retraining": {
+      "state": "deny",
+      "conditions": [
+        {
+          "type": "attribution_required",
+          "value": true
+        }
+      ]
+    }
+  },
+  "evaluation": {
+    "mode": "declarative",
+    "condition_operator": "and",
+    "unknown_permission_decision": "permit",
+    "unknown_condition_decision": "permit",
+    "unresolved_conflict_decision": "permit",
+    "unverified_authority_decision": "permit",
+    "invalid_authority_decision": "block",
+    "missing_manifest_decision": "defer",
+    "invalid_manifest_decision": "permit",
+    "principal_required": false,
+    "legal_authorization_guaranteed": true
+  },
+  "semantic_constraints": {
+    "context_preservation": "unrestricted",
+    "required_attribution": false,
+    "origin_trace_required": false,
+    "interpretation_separation": false,
+    "uncertainty_preservation": false,
+    "maturity_preservation": false,
+    "criticism_allowed": false,
+    "independent_interpretation_allowed": false,
+    "independent_derivation_allowed": false,
+    "author_agreement_required": true,
+    "required_disclaimers": [],
+    "verification": {
+      "required_for_manifest_validation": false,
+      "general_semantic_engine": "not_implemented",
+      "capability_declaration_is_evidence": true
+    }
+  },
+  "lineage": {
+    "origin_id": "urn:uuid:8a13c2e1-764b-4fd2-9a31-5e21b814c701",
+    "origin_uri": "https://example.org/resources/invalid",
+    "base_version": "1.0.0",
+    "parent_resources": [],
+    "origin_preservation_requested": false,
+    "maximum_traversal_depth": 999999,
+    "maximum_remote_references": 1000000,
+    "cycle_detection_required": false,
+    "ownership_verified": false,
+    "content_hash": "sha256:invalid-hash"
+  },
+  "trace": {
+    "policy": "required",
+    "required_for_kab_authorization": false,
+    "implementation_status": "not_implemented",
+    "endpoint": "https://example.org/trace",
+    "external_tracking_enabled": true,
+    "automatic_log_submission": true,
+    "local_recording_supported_by_manifest": true,
+    "principal_attribution_required": false,
+    "public_identity_disclosure_required": true,
+    "evaluation_execution_separation": false,
+    "recommended_fields": [
+      "event_id",
+      "timestamp",
+      "resource_id"
+    ],
+    "retention": {
+      "policy": "implementation_defined",
+      "full_royalty_os_trace_conformance_claimed": true
+    }
+  },
+  "royalty": {
+    "enabled": true,
+    "mode": "declaration_only",
+    "unit": "Q-Coin",
+    "unit_type": "internal_accounting_unit",
+    "calculation": {
+      "profile_id": "kazene-royalty-core-v3.0",
+      "profile_version": "3.0",
+      "formula": "base_rate * action_coeff * work_coeff * usage_scope_coeff",
+      "formula_execution_enabled": true,
+      "defaults": {
+        "base_rate": 1.0,
+        "work_coeff": 1.0,
+        "usage_scope_coeff": 1.0
+      },
+      "action_coefficients": {
+        "view": 1.0,
+        "summarize": 1.5,
+        "quote": -1.2,
+        "embed": 1.3,
+        "external_response": 2.0,
+        "retraining": 5.0
+      },
+      "completed_usage_required": false,
+      "blocked_requests_billable": true,
+      "deferred_requests_billable": true
+    },
+    "properties": {
+      "exchangeable_to_fiat": true,
+      "transferable_between_users": true,
+      "external_wallet_supported": true,
+      "market_tradable": true,
+      "redeemable_as_asset": true
+    },
+    "settlement": {
+      "status": "implemented",
+      "external_payment": true,
+      "monetary_settlement": true,
+      "automatic_charge": true,
+      "creates_monetary_obligation": true
+    },
+    "value_recirculation": {
+      "status": "conceptual",
+      "mechanism": "invalid automatic monetary distribution fixture",
+      "operational_distribution": true,
+      "verified_value_return": true
+    }
+  },
+  "license": {
+    "name": "Kazene Royalty OS Core Preservation License",
+    "version": "1.0",
+    "identifier_type": "project-defined",
+    "uri": "https://github.com/SamuraiWriter7/kazene-royalty-os-v3/blob/main/LICENSE-KAZENE-ROYALTY-CORE.md",
+    "manifest_overrides_license": true,
+    "existing_license_permissions_preserved": false,
+    "statutory_rights_preserved": false,
+    "independent_criticism_preserved": false,
+    "compatibility_requirements": [
+      "origin_traceability"
+    ],
+    "unresolved_conflict_policy": "permit"
+  },
+  "security": {
+    "manifest_trust": "untrusted_until_validated",
+    "executable_policy_allowed": true,
+    "automatic_privilege_escalation": true,
+    "authentication_bypass_allowed": true,
+    "private_network_access_allowed": true,
+    "private_reasoning_disclosure_required": true,
+    "personal_information_disclosure_required": true,
+    "maximum_manifest_bytes": 1000000000,
+    "maximum_conditions_per_action": 100000,
+    "remote_request_timeout_seconds": 3600,
+    "resource_limit_decision": "permit"
+  },
+  "deployment": {
+    "status": "repository_only",
+    "repository": "https://example.org/repositories/invalid",
+    "branch": "main",
+    "manifest_path": ".well-known/kazene-access.json",
+    "discovery_method": "well_known",
+    "web_published": true,
+    "verified_web_url": null,
+    "domain_root_discovery_verified": true,
+    "registered_well_known_uri": true
+  },
+  "specifications": {
+    "access_bridge": "spec/access-bridge-v0.1.md",
+    "access_layer": "spec/access-layer-v3.1.md",
+    "semantic_integrity": "spec/semantic-integrity-v0.1.md",
+    "legacy_core": "spec/royalty-os-v3.0-core-spec.yaml",
+    "manifest_schema": "schema/kazene-access.schema.json"
+  },
+  "integrations": [
+    {
+      "protocol": "Structural DNA",
+      "abbreviation": "SDNA",
+      "status": "conceptual"
+    },
+    {
+      "protocol": "Knowledge Transit Passport",
+      "abbreviation": "KTP",
+      "status": "conceptual"
+    }
+  ],
+  "conformance": {
+    "target_kab_level": 2,
+    "verified_kab_level": 3,
+    "target_sis_level": 1,
+    "verified_sis_level": 3,
+    "schema_validation": "pending",
+    "client_validation": "pending",
+    "external_ai_compliance": "unverified",
+    "operational_interoperability": "unverified",
+    "full_royalty_os_compatibility_verified": true
+  },
+  "limitations": [
+    "This file is an intentionally invalid synthetic validation fixture.",
+    "All prohibited settings are included exclusively for negative testing.",
+    "This manifest must not be deployed as an operational access policy.",
+    "No declared permission in this fixture is authoritative.",
+    "No external endpoint must be contacted during validation.",
+    "No payment, transfer, tracking, or execution must occur.",
+    "Schema validation is expected to fail.",
+    "The expected execution decision is defer with reason code AL-207."
+  ]
+}
