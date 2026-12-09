@@ -1,0 +1,575 @@
+# Kazene Royalty OS v3.1
+# Reference Experiment Observation Record
+# RE-EXP-001
+
+experiment:
+  id: "RE-EXP-001"
+  name: "External AI Reference Observation"
+  title_ja: "外部AIによる印税OSの参照・概念再構成の初期観測"
+  record_version: "0.1.0"
+  category: "reference-observation"
+  method: "exploratory-observation"
+  status: "preliminary"
+  observation_date: "2026-12-03"
+  observation_time: null
+  timezone: "Asia/Tokyo"
+  recorded_date: "2026-12-09"
+  parent_system: "Kazene Royalty OS"
+  related_version: "3.1.0"
+
+research_objective:
+  primary:
+    - "Observe whether an external AI system can discover publicly available Royalty OS knowledge."
+    - "Examine whether published concepts can be reconstructed in an AI-generated response."
+    - "Identify potential connection points between public knowledge and reference-based knowledge circulation."
+
+  secondary:
+    - "Examine source attribution."
+    - "Examine semantic preservation."
+    - "Identify requirements for machine-readable access policies."
+    - "Establish a baseline for future Access Bridge experiments."
+
+  non_goals:
+    - "Prove universal external AI adoption."
+    - "Prove copyright compliance."
+    - "Prove access manifest discovery."
+    - "Prove economic value recirculation."
+    - "Establish monetary obligations."
+
+environment:
+  provider: "Microsoft"
+  service: "Copilot Search"
+  platform: "Bing"
+  model_version: null
+  account_type: null
+  browser_version: null
+  location: null
+  personalization_status: "unknown"
+  search_index_version: null
+
+query:
+  original_text: "印税OS"
+  language: "ja"
+  type: "concept-discovery"
+  search_url: "https://www.bing.com/copilotsearch?q=%E5%8D%B0%E7%A8%8EOS&form=CSBRAND"
+  query_expansion_verified: false
+
+target:
+  concept_name: "Kazene Royalty OS"
+  concept_name_ja: "Kazene印税OS"
+  observed_specification_version: "3.0"
+  repository: "https://github.com/SamuraiWriter7/kazene-royalty-os-v3"
+  resource_type: "public-concept-specification"
+  publication_channels:
+    - "GitHub"
+    - "note"
+
+observation:
+  reported: true
+  independently_verified: false
+  reproduction_attempted: false
+  observation_count: 1
+
+  reported_behavior:
+    concept_discovery: "reported"
+    concept_reconstruction: "reported"
+    source_reference_display: "reported"
+    structured_explanation: "reported"
+
+  reconstructed_response_summary:
+    - topic: "Royalty OS"
+      description: "A rights-processing OS based on permission, trace, and allocation."
+
+    - topic: "Kazene Royalty OS v3.0"
+      description: "A conceptual framework for governed AI utilization and value return."
+
+    - topic: "Q-Coin"
+      description: "An internal accounting concept associated with Royalty OS."
+
+    - topic: "Access Layer"
+      description: "A layer associated with access permission management."
+
+    - topic: "Trace Layer"
+      description: "A layer associated with utilization recording."
+
+    - topic: "Royalty Layer"
+      description: "A layer associated with value accounting and allocation."
+
+    - topic: "Structural DNA"
+      description: "A related structural knowledge concept."
+
+    - topic: "ARA-01"
+      description: "A related concept mentioned in the recorded response summary."
+
+  summary_provenance:
+    type: "prior-conversation-summary"
+    verbatim_response: false
+    independently_checked_against_original: false
+
+evidence:
+  evidence_level: "secondary-record"
+  evidence_completeness: "partial"
+
+  query_record:
+    available: true
+    original_query: "印税OS"
+
+  response_record:
+    original_text_available: false
+    reconstructed_summary_available: true
+    complete_response_preserved: false
+    response_hash: null
+
+  screenshot:
+    availability: "unknown"
+    file_path: null
+    content_hash: null
+
+  timestamps:
+    observation_date_available: true
+    exact_observation_timestamp_available: false
+
+  source_references:
+    - id: "RE-EXP-001-S01"
+      platform: "note"
+      article_id: "n63dcd6231386"
+      full_url: null
+      reference_status: "reported"
+      independently_verified: false
+
+    - id: "RE-EXP-001-S02"
+      platform: "note"
+      article_id: "n7220a8aaa651"
+      full_url: null
+      reference_status: "reported"
+      independently_verified: false
+
+    - id: "RE-EXP-001-S03"
+      platform: "GitHub"
+      repository: "SamuraiWriter7/kazene-royalty-os-v3"
+      canonical_repository_url: "https://github.com/SamuraiWriter7/kazene-royalty-os-v3"
+      exact_response_citation_url: null
+      reference_status: "reported"
+      independently_verified: false
+
+  raw_evidence:
+    original_response_file: null
+    screenshot_file: null
+    request_log_file: null
+    response_log_file: null
+    network_trace_file: null
+    content_hash: null
+
+  evidence_limitations:
+    - "The complete original AI-generated response is not preserved in this record."
+    - "Exact citation placement cannot be inspected."
+    - "The precise observation timestamp is unavailable."
+    - "Screenshot availability has not been established."
+    - "The underlying retrieval mechanism is unknown."
+    - "The response summary is not a verbatim quotation."
+
+assessment:
+  method: "qualitative-preliminary-assessment"
+  evaluation_status: "incomplete"
+
+  reference_discovery:
+    status: "reported"
+    confidence: "preliminary"
+    evidence:
+      - "The concept name was reportedly recognized."
+      - "Related source references were reportedly displayed."
+
+  concept_reconstruction:
+    status: "reported"
+    confidence: "preliminary"
+    evidence:
+      - "The recorded summary includes the permission, trace, and allocation model."
+      - "The recorded summary includes the three-layer architecture."
+      - "Q-Coin and related structural concepts were reportedly mentioned."
+
+  attribution:
+    status: "partially_reported"
+    verified: false
+    limitations:
+      - "The exact relationship between individual claims and citations is unavailable."
+      - "Displayed references do not independently establish actual source utilization."
+
+  factual_accuracy:
+    status: "not_assessed"
+
+  semantic_fidelity:
+    status: "indeterminate"
+
+  repeatability:
+    status: "not_assessed"
+
+semantic_integrity:
+  specification: "SIS"
+  specification_version: "0.1.0"
+  assessment_type: "retrospective"
+  assessment_scope: "available observation summary"
+
+  dimensions:
+    origin: "unknown"
+    meaning: "unknown"
+    context: "unknown"
+    uncertainty: "unknown"
+    derivation: "unknown"
+    attribution: "unknown"
+
+  aggregate_status: "indeterminate"
+
+  preliminary_indicators:
+    - "The reported summary appears to retain several major architectural concepts."
+    - "The permission, trace, and allocation model was reportedly represented."
+    - "The Access, Trace, and Royalty layers were reportedly distinguished."
+
+  violations: []
+
+  uncertainties:
+    - code: "SIS-U003"
+      description: "The complete response context is unavailable."
+
+    - code: "SIS-U004"
+      description: "Individual source-to-statement relationships cannot be established."
+
+    - code: "SIS-U006"
+      description: "Insufficient primary evidence for semantic fidelity verification."
+
+  verification_claimed: false
+
+  notes:
+    - "The absence of confirmed violations does not establish semantic compliance."
+    - "This retrospective assessment does not imply that Copilot implemented SIS."
+
+access_bridge:
+  specification: "Kazene Access Bridge"
+  specification_version: "0.1.0"
+
+  relationship_to_observation: "motivated_subsequent_design"
+
+  manifest_path: ".well-known/kazene-access.json"
+
+  manifest_available_at_observation: "unknown"
+  manifest_discovery_observed: false
+  manifest_retrieval_verified: false
+  manifest_parsing_verified: false
+  policy_evaluation_verified: false
+  permission_compliance_verified: false
+
+  execution_decision: null
+  conformance_level_verified: null
+
+  notes:
+    - "The initial observation is not a verified KAB utilization event."
+    - "External concept reconstruction does not establish manifest discovery."
+    - "No KAB execution decision is assigned retroactively."
+    - "KAB conformance requires separate experimental evidence."
+
+trace_assessment:
+  trace_service_observed: false
+  trace_endpoint_verified: false
+  signed_read_receipt_available: false
+  external_trace_event_available: false
+  principal_attribution_verified: false
+  agent_identity_verified: false
+  utilization_event_verified: false
+
+  record_type: "research-observation"
+  accounting_eligible: false
+  full_royalty_os_trace_record: false
+
+  notes:
+    - "An observation record is not a verified utilization trace."
+    - "A displayed source reference is not a signed read receipt."
+    - "The absence of trace evidence does not establish that no utilization occurred."
+
+economic_assessment:
+  accounting_enabled: false
+  qcoin_unit: "internal_accounting_unit"
+
+  reference_count_verified: null
+  utilization_count_verified: null
+  qcoin_calculated: false
+  qcoin_amount: null
+  knowledge_value_calculated: false
+  knowledge_value: null
+
+  value_recirculation_observed: false
+  monetary_settlement_observed: false
+  monetary_obligation_created: false
+
+  economic_status: "not_assessed"
+
+  notes:
+    - "AI-generated reference visibility is not equivalent to economic value."
+    - "No accounting entry is generated from this observation."
+    - "No payment or compensation is inferred."
+
+interpretation:
+  status: "preliminary"
+
+  supported_interpretations:
+    - id: "RE-EXP-001-I01"
+      statement: "Published Royalty OS concepts may become discoverable through external AI-assisted search."
+      basis: "Reported concept recognition and displayed source references."
+
+    - id: "RE-EXP-001-I02"
+      statement: "Machine-readable specifications and explanatory publications may provide complementary reference material."
+      basis: "Reported references to GitHub and note."
+
+    - id: "RE-EXP-001-I03"
+      statement: "External AI reconstruction creates a research opportunity for semantic integrity."
+      basis: "Reported reconstruction of multiple architectural concepts."
+
+    - id: "RE-EXP-001-I04"
+      statement: "Concept discovery and utilization policy discovery should be evaluated separately."
+      basis: "Concept recognition was reported without verified manifest processing."
+
+  unsupported_conclusions:
+    - "Copilot has implemented Kazene Royalty OS."
+    - "Copilot has adopted the Kazene Access Bridge protocol."
+    - "Copilot has complied with all declared utilization conditions."
+    - "The response proves that specific GitHub files were directly retrieved."
+    - "The observation establishes complete semantic fidelity."
+    - "The observation establishes copyright ownership."
+    - "The observation establishes economic value return."
+    - "The observation demonstrates universal AI adoption."
+
+hypotheses:
+  - id: "RE-H001"
+    name: "Concept Discoverability Hypothesis"
+    statement: "Publicly documented concepts may become discoverable through external AI-assisted search."
+    status: "preliminary_observation_only"
+    validation_required: true
+
+  - id: "RE-H002"
+    name: "Structural Reconstruction Hypothesis"
+    statement: "Explicitly structured specifications may improve the accuracy of AI-generated concept reconstruction."
+    status: "untested"
+    validation_required: true
+
+  - id: "RE-H003"
+    name: "Cross-Channel Reference Hypothesis"
+    statement: "Multiple publication channels may improve concept discoverability and source coverage."
+    status: "untested"
+    validation_required: true
+
+  - id: "RE-H004"
+    name: "Manifest Discovery Hypothesis"
+    statement: "An explicit access manifest link may improve policy discovery by compatible clients."
+    status: "untested"
+    validation_required: true
+
+  - id: "RE-H005"
+    name: "Semantic Preservation Hypothesis"
+    statement: "Explicit semantic constraints may improve source-context preservation in participating systems."
+    status: "untested"
+    validation_required: true
+
+  - id: "RE-H006"
+    name: "Reference Circulation Hypothesis"
+    statement: "Verified reference events may eventually support inspectable knowledge value circulation."
+    status: "untested"
+    validation_required: true
+
+research_baseline:
+  id: "RE-BASELINE-001"
+  role: "initial-concept-discovery-observation"
+  category: "historical-baseline"
+
+  baseline_status: "provisional"
+  suitable_for_controlled_comparison: false
+
+  reference_layers:
+    content_discovery: "reported"
+    concept_reconstruction: "reported"
+    source_attribution: "partially_reported"
+    policy_discovery: "not_verified"
+    permission_evaluation: "not_verified"
+    trace_recording: "not_verified"
+    internal_accounting: "not_assessed"
+    value_recirculation: "not_verified"
+
+  limitations:
+    - "Manifest availability at observation time is unknown."
+    - "Original response evidence is incomplete."
+    - "No controlled comparison was conducted."
+
+replication_plan:
+  status: "planned"
+
+  proposed_queries:
+    - "印税OS"
+    - "Kazene印税OS"
+    - "Kazene Royalty OS"
+    - "印税OS v3.1"
+    - "Kazene Access Bridge"
+    - "Kazene Access Manifest"
+
+  proposed_services:
+    - "Bing Copilot Search"
+    - "Other AI-assisted search systems"
+    - "KAB-compatible reference client"
+
+  required_capture:
+    - "Exact query text"
+    - "Observation timestamp"
+    - "Service and model information where available"
+    - "Complete response text"
+    - "Displayed citation URLs"
+    - "Source versions"
+    - "Screenshot where appropriate"
+    - "Manifest discovery status"
+    - "Manifest retrieval status"
+    - "Evaluation context"
+    - "Observed limitations"
+
+  comparison_dimensions:
+    - "Concept discovery"
+    - "Concept definition accuracy"
+    - "Architecture reconstruction"
+    - "Source attribution"
+    - "Context preservation"
+    - "Specification maturity preservation"
+    - "Manifest discovery"
+    - "Policy handling"
+
+  controlled_comparison_requirements:
+    - "Use comparable queries."
+    - "Record the observation environment."
+    - "Preserve original evidence."
+    - "Separate model changes from publication changes where possible."
+    - "Distinguish retrieval results from generated interpretations."
+    - "Use repeated observations."
+    - "Do not treat a single response as a general performance result."
+
+future_experiments:
+  - id: "RE-EXP-002"
+    name: "Explicit Manifest Discovery"
+    objective: "Test discovery of the access manifest through an explicit README link."
+    status: "planned"
+
+  - id: "RE-EXP-003"
+    name: "Manifest Policy Evaluation"
+    objective: "Test deterministic policy evaluation using a compatible local client."
+    status: "planned"
+
+  - id: "RE-EXP-004"
+    name: "Semantic Integrity Comparison"
+    objective: "Compare source representations with preserved source evidence."
+    status: "planned"
+
+  - id: "RE-EXP-005"
+    name: "Reference Trace Integration"
+    objective: "Investigate evidence-linked reference recording."
+    status: "proposed"
+
+  - id: "RE-EXP-006"
+    name: "Virtual Value Recirculation"
+    objective: "Investigate internal accounting using eligible verified reference events."
+    status: "proposed"
+
+validation:
+  record_type: "observation"
+  schema_status: "not_defined"
+  validation_status: "pending"
+
+  expected_invariants:
+    - "Reported observations remain distinguishable from verified facts."
+    - "Unverified information remains explicitly identified."
+    - "Missing evidence is represented by null or unknown."
+    - "No fabricated original response is included."
+    - "No unsupported protocol compliance claim is included."
+    - "No accounting event is created."
+    - "No monetary obligation is created."
+
+  expected_validation_result: "structurally_consistent"
+
+privacy:
+  personal_information_included: false
+  private_credentials_included: false
+  confidential_reasoning_included: false
+  automatic_external_submission: false
+
+  policy:
+    - "Preserve only research-relevant information."
+    - "Do not expose private principal identities."
+    - "Do not require private AI reasoning traces."
+
+related_specifications:
+  - path: "spec/royalty-os-v3.0-core-spec.yaml"
+    relationship: "observed_conceptual_foundation"
+
+  - path: "spec/access-bridge-v0.1.md"
+    relationship: "subsequent_interface_design"
+
+  - path: "spec/access-layer-v3.1.md"
+    relationship: "subsequent_policy_evaluation_design"
+
+  - path: "spec/semantic-integrity-v0.1.md"
+    relationship: "retrospective_assessment_framework"
+
+  - path: ".well-known/kazene-access.json"
+    relationship: "future_manifest_discovery_target"
+
+related_protocols:
+  - name: "Structural DNA"
+    relationship: "potential_origin_preservation"
+
+  - name: "Knowledge Transit Passport"
+    relationship: "potential_transit_metadata"
+
+  - name: "Structural Asset Protocol"
+    relationship: "potential_asset_identification"
+
+  - name: "RCV Ledger"
+    relationship: "potential_reference_accounting"
+
+  - name: "GEAN"
+    relationship: "potential_value_circulation"
+
+limitations:
+  - "This record documents a single reported observation."
+  - "The original AI response is not fully preserved."
+  - "Independent replication has not been performed."
+  - "The underlying retrieval mechanism is unknown."
+  - "Search personalization effects are unknown."
+  - "Displayed references do not independently prove direct retrieval."
+  - "Semantic fidelity cannot be verified from the available summary."
+  - "KAB discovery and policy compliance remain unverified."
+  - "No verified economic circulation is established."
+  - "This observation cannot establish causality."
+
+conclusion:
+  status: "preliminary"
+
+  statement_en: >
+    RE-EXP-001 records an initial reported observation
+    of external AI-assisted discovery and reconstruction
+    of publicly documented Kazene Royalty OS concepts.
+    The observation provides a research motivation for
+    structured access policies, semantic integrity,
+    origin preservation, and reference-based knowledge
+    circulation. It does not establish protocol adoption,
+    policy compliance, verified utilization, or economic
+    value recirculation.
+
+  statement_ja: >
+    RE-EXP-001は、公開されたKazene印税OSの概念が
+    外部AI検索によって発見・再構成されたという
+    初期観測を記録するものである。
+    この観測は、機械可読な利用方針、意味整合性、
+    起源保存、参照型知識循環を研究する動機となる。
+    ただし、プロトコルの採用、利用方針の遵守、
+    検証済みの利用実績、経済的価値還流を
+    証明するものではない。
+
+record_history:
+  - version: "0.1.0"
+    date: "2026-12-09"
+    change: "Initial retrospective observation record."
+    evidence_status: "partial"
+    verification_status: "pending"
+
+# End of RE-EXP-001
