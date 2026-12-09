@@ -1,0 +1,1609 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/SamuraiWriter7/kazene-royalty-os-v3/main/schema/kazene-access.schema.json",
+  "title": "Kazene Access Manifest Schema v0.1.0",
+  "description": "Machine-readable validation schema for Kazene Access Bridge v0.1 and Kazene Royalty OS Access Layer v3.1.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocol",
+    "version",
+    "policy_revision",
+    "parent_system",
+    "status",
+    "resource",
+    "publisher",
+    "scope",
+    "permissions",
+    "evaluation",
+    "semantic_constraints",
+    "lineage",
+    "trace",
+    "royalty",
+    "license",
+    "security",
+    "deployment",
+    "specifications",
+    "integrations",
+    "conformance",
+    "limitations"
+  ],
+  "properties": {
+    "protocol": {
+      "const": "Kazene Access Bridge"
+    },
+    "version": {
+      "const": "0.1.0"
+    },
+    "policy_revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "parent_system": {
+      "$ref": "#/$defs/parentSystem"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "experimental",
+        "deprecated"
+      ]
+    },
+    "resource": {
+      "$ref": "#/$defs/resource"
+    },
+    "publisher": {
+      "$ref": "#/$defs/publisher"
+    },
+    "scope": {
+      "$ref": "#/$defs/scope"
+    },
+    "permissions": {
+      "$ref": "#/$defs/permissions"
+    },
+    "evaluation": {
+      "$ref": "#/$defs/evaluation"
+    },
+    "semantic_constraints": {
+      "$ref": "#/$defs/semanticConstraints"
+    },
+    "lineage": {
+      "$ref": "#/$defs/lineage"
+    },
+    "trace": {
+      "$ref": "#/$defs/trace"
+    },
+    "royalty": {
+      "$ref": "#/$defs/royalty"
+    },
+    "license": {
+      "$ref": "#/$defs/license"
+    },
+    "security": {
+      "$ref": "#/$defs/security"
+    },
+    "deployment": {
+      "$ref": "#/$defs/deployment"
+    },
+    "specifications": {
+      "$ref": "#/$defs/specifications"
+    },
+    "integrations": {
+      "type": "array",
+      "maxItems": 32,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/integration"
+      }
+    },
+    "conformance": {
+      "$ref": "#/$defs/conformance"
+    },
+    "limitations": {
+      "$ref": "#/$defs/nonEmptyStringArray"
+    }
+  },
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096,
+      "pattern": "\\S"
+    },
+    "nonEmptyStringArray": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 128,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/nonEmptyString"
+      }
+    },
+    "versionString": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+(\\.[0-9]+)?$",
+      "maxLength": 32
+    },
+    "httpsUri": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://[^\\s]+$",
+      "maxLength": 2048
+    },
+    "nullableHttpsUri": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/httpsUri"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "resourceIdentifier": {
+      "type": "string",
+      "maxLength": 2048,
+      "anyOf": [
+        {
+          "pattern": "^urn:uuid:[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+        },
+        {
+          "$ref": "#/$defs/httpsUri"
+        }
+      ]
+    },
+    "relativePath": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*[\\\\:\\s?#%])[A-Za-z0-9._/-]+$"
+    },
+    "pathArray": {
+      "type": "array",
+      "maxItems": 128,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/relativePath"
+      }
+    },
+    "parentSystem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "version",
+        "access_layer_version",
+        "semantic_integrity_version"
+      ],
+      "properties": {
+        "name": {
+          "const": "Kazene Royalty OS"
+        },
+        "version": {
+          "const": "3.1.0"
+        },
+        "access_layer_version": {
+          "const": "3.1.0"
+        },
+        "semantic_integrity_version": {
+          "const": "0.1.0"
+        }
+      }
+    },
+    "resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "type",
+        "version",
+        "uri",
+        "maturity",
+        "languages"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/resourceIdentifier"
+        },
+        "name": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "type": {
+          "enum": [
+            "document",
+            "article",
+            "specification",
+            "concept",
+            "concept-specification",
+            "dataset",
+            "schema",
+            "software",
+            "research-material",
+            "creative-work"
+          ]
+        },
+        "version": {
+          "$ref": "#/$defs/versionString"
+        },
+        "uri": {
+          "$ref": "#/$defs/httpsUri"
+        },
+        "maturity": {
+          "enum": [
+            "concept",
+            "draft",
+            "experimental",
+            "prototype",
+            "implemented",
+            "validated",
+            "operational",
+            "unknown"
+          ]
+        },
+        "languages": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$",
+            "maxLength": 64
+          }
+        }
+      }
+    },
+    "publisher": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "type",
+        "uri",
+        "authority_status"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "name": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "type": {
+          "enum": [
+            "author",
+            "publisher",
+            "rights-holder",
+            "authorized-representative",
+            "repository-maintainer",
+            "operating-entity"
+          ]
+        },
+        "uri": {
+          "$ref": "#/$defs/httpsUri"
+        },
+        "authority_status": {
+          "enum": [
+            "verified",
+            "unverified",
+            "invalid"
+          ],
+          "description": "A published authority claim is not independent verification."
+        }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "resource_ids",
+        "resource_versions",
+        "included_paths",
+        "excluded_paths",
+        "third_party_content_included",
+        "unrelated_resources_included"
+      ],
+      "properties": {
+        "resource_ids": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 128,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/resourceIdentifier"
+          }
+        },
+        "resource_versions": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/versionString"
+          }
+        },
+        "included_paths": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/pathArray"
+            },
+            {
+              "minItems": 1
+            }
+          ]
+        },
+        "excluded_paths": {
+          "$ref": "#/$defs/pathArray"
+        },
+        "third_party_content_included": {
+          "const": false
+        },
+        "unrelated_resources_included": {
+          "const": false
+        }
+      }
+    },
+    "permissionState": {
+      "enum": [
+        "allow",
+        "deny",
+        "conditional",
+        "undefined"
+      ]
+    },
+    "executionDecision": {
+      "enum": [
+        "permit",
+        "block",
+        "defer"
+      ]
+    },
+    "condition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "value"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "value": {
+          "type": [
+            "boolean",
+            "integer",
+            "number",
+            "string",
+            "object",
+            "array",
+            "null"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "attribution_required",
+                  "origin_reference_required",
+                  "context_preservation_required",
+                  "trace_required",
+                  "noncommercial_only",
+                  "principal_required"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "maximum_quote_characters"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "valid_until"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "(Z|[+-][0-9]{2}:[0-9]{2})$"
+              }
+            }
+          }
+        }
+      ],
+      "$comment": "Unknown condition types remain structurally acceptable but MUST evaluate to unknown and prevent automatic permission."
+    },
+    "permission": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state"
+      ],
+      "properties": {
+        "state": {
+          "$ref": "#/$defs/permissionState"
+        },
+        "conditions": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/condition"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "conditional"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "conditions"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "enum": [
+                  "deny",
+                  "undefined"
+                ]
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "required": [
+                "conditions"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "permissions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "view": {
+          "$ref": "#/$defs/permission"
+        },
+        "summarize": {
+          "$ref": "#/$defs/permission"
+        },
+        "quote": {
+          "$ref": "#/$defs/permission"
+        },
+        "embed": {
+          "$ref": "#/$defs/permission"
+        },
+        "external_response": {
+          "$ref": "#/$defs/permission"
+        },
+        "retraining": {
+          "$ref": "#/$defs/permission"
+        }
+      },
+      "$comment": "An omitted action declaration resolves to undefined. Permissions do not transfer between actions."
+    },
+    "evaluation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "condition_operator",
+        "unknown_permission_decision",
+        "unknown_condition_decision",
+        "unresolved_conflict_decision",
+        "unverified_authority_decision",
+        "invalid_authority_decision",
+        "missing_manifest_decision",
+        "invalid_manifest_decision",
+        "principal_required",
+        "legal_authorization_guaranteed"
+      ],
+      "properties": {
+        "mode": {
+          "const": "declarative"
+        },
+        "condition_operator": {
+          "const": "and"
+        },
+        "unknown_permission_decision": {
+          "const": "defer"
+        },
+        "unknown_condition_decision": {
+          "const": "defer"
+        },
+        "unresolved_conflict_decision": {
+          "const": "defer"
+        },
+        "unverified_authority_decision": {
+          "const": "defer"
+        },
+        "invalid_authority_decision": {
+          "const": "block"
+        },
+        "missing_manifest_decision": {
+          "const": "defer"
+        },
+        "invalid_manifest_decision": {
+          "const": "defer"
+        },
+        "principal_required": {
+          "const": true
+        },
+        "legal_authorization_guaranteed": {
+          "const": false
+        }
+      }
+    },
+    "semanticConstraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "context_preservation",
+        "required_attribution",
+        "origin_trace_required",
+        "interpretation_separation",
+        "uncertainty_preservation",
+        "maturity_preservation",
+        "criticism_allowed",
+        "independent_interpretation_allowed",
+        "independent_derivation_allowed",
+        "author_agreement_required",
+        "required_disclaimers",
+        "verification"
+      ],
+      "properties": {
+        "context_preservation": {
+          "enum": [
+            "strict",
+            "standard",
+            "unspecified"
+          ]
+        },
+        "required_attribution": {
+          "type": "boolean"
+        },
+        "origin_trace_required": {
+          "type": "boolean"
+        },
+        "interpretation_separation": {
+          "const": true
+        },
+        "uncertainty_preservation": {
+          "const": true
+        },
+        "maturity_preservation": {
+          "const": true
+        },
+        "criticism_allowed": {
+          "const": true
+        },
+        "independent_interpretation_allowed": {
+          "const": true
+        },
+        "independent_derivation_allowed": {
+          "const": true
+        },
+        "author_agreement_required": {
+          "const": false
+        },
+        "required_disclaimers": {
+          "type": "array",
+          "maxItems": 32,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        },
+        "verification": {
+          "$ref": "#/$defs/semanticVerification"
+        }
+      }
+    },
+    "semanticVerification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "required_for_manifest_validation",
+        "general_semantic_engine",
+        "capability_declaration_is_evidence"
+      ],
+      "properties": {
+        "required_for_manifest_validation": {
+          "const": false
+        },
+        "general_semantic_engine": {
+          "enum": [
+            "not_implemented",
+            "experimental",
+            "implemented",
+            "unknown"
+          ]
+        },
+        "capability_declaration_is_evidence": {
+          "const": false
+        }
+      }
+    },
+    "parentResource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "version",
+        "uri"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/resourceIdentifier"
+        },
+        "name": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "version": {
+          "$ref": "#/$defs/versionString"
+        },
+        "uri": {
+          "$ref": "#/$defs/httpsUri"
+        }
+      }
+    },
+    "lineage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "origin_id",
+        "origin_uri",
+        "base_version",
+        "parent_resources",
+        "origin_preservation_requested",
+        "maximum_traversal_depth",
+        "maximum_remote_references",
+        "cycle_detection_required",
+        "ownership_verified",
+        "content_hash"
+      ],
+      "properties": {
+        "origin_id": {
+          "$ref": "#/$defs/resourceIdentifier"
+        },
+        "origin_uri": {
+          "$ref": "#/$defs/httpsUri"
+        },
+        "base_version": {
+          "$ref": "#/$defs/versionString"
+        },
+        "parent_resources": {
+          "type": "array",
+          "maxItems": 32,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/parentResource"
+          }
+        },
+        "origin_preservation_requested": {
+          "const": true
+        },
+        "maximum_traversal_depth": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "maximum_remote_references": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16
+        },
+        "cycle_detection_required": {
+          "const": true
+        },
+        "ownership_verified": {
+          "type": "boolean",
+          "description": "Declared ownership verification status. Independent evidence remains necessary."
+        },
+        "content_hash": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^sha256:[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "trace": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "policy",
+        "required_for_kab_authorization",
+        "implementation_status",
+        "endpoint",
+        "external_tracking_enabled",
+        "automatic_log_submission",
+        "local_recording_supported_by_manifest",
+        "principal_attribution_required",
+        "public_identity_disclosure_required",
+        "evaluation_execution_separation",
+        "recommended_fields",
+        "retention"
+      ],
+      "properties": {
+        "policy": {
+          "enum": [
+            "requested",
+            "required",
+            "optional",
+            "undefined"
+          ]
+        },
+        "required_for_kab_authorization": {
+          "type": "boolean"
+        },
+        "implementation_status": {
+          "enum": [
+            "not_implemented",
+            "local",
+            "external",
+            "unknown"
+          ]
+        },
+        "endpoint": {
+          "$ref": "#/$defs/nullableHttpsUri"
+        },
+        "external_tracking_enabled": {
+          "type": "boolean"
+        },
+        "automatic_log_submission": {
+          "const": false
+        },
+        "local_recording_supported_by_manifest": {
+          "type": "boolean"
+        },
+        "principal_attribution_required": {
+          "const": true
+        },
+        "public_identity_disclosure_required": {
+          "const": false
+        },
+        "evaluation_execution_separation": {
+          "const": true
+        },
+        "recommended_fields": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "retention": {
+          "$ref": "#/$defs/traceRetention"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "implementation_status": {
+                "enum": [
+                  "not_implemented",
+                  "local",
+                  "unknown"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "endpoint": {
+                "type": "null"
+              },
+              "external_tracking_enabled": {
+                "const": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "implementation_status": {
+                "const": "external"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "endpoint": {
+                "$ref": "#/$defs/httpsUri"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "policy": {
+                "const": "required"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "required_for_kab_authorization": {
+                "const": true
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "required_for_kab_authorization": {
+                "const": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "traceRetention": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "policy",
+        "full_royalty_os_trace_conformance_claimed"
+      ],
+      "properties": {
+        "policy": {
+          "enum": [
+            "implementation_defined",
+            "minimum_12_months",
+            "not_implemented"
+          ]
+        },
+        "full_royalty_os_trace_conformance_claimed": {
+          "const": false
+        }
+      }
+    },
+    "royalty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "mode",
+        "unit",
+        "unit_type",
+        "calculation",
+        "properties",
+        "settlement",
+        "value_recirculation"
+      ],
+      "properties": {
+        "enabled": {
+          "const": false
+        },
+        "mode": {
+          "const": "declaration_only"
+        },
+        "unit": {
+          "const": "Q-Coin"
+        },
+        "unit_type": {
+          "const": "internal_accounting_unit"
+        },
+        "calculation": {
+          "$ref": "#/$defs/calculation"
+        },
+        "properties": {
+          "$ref": "#/$defs/qcoinProperties"
+        },
+        "settlement": {
+          "$ref": "#/$defs/settlement"
+        },
+        "value_recirculation": {
+          "$ref": "#/$defs/valueRecirculation"
+        }
+      }
+    },
+    "calculation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "profile_id",
+        "profile_version",
+        "formula",
+        "formula_execution_enabled",
+        "defaults",
+        "action_coefficients",
+        "completed_usage_required",
+        "blocked_requests_billable",
+        "deferred_requests_billable"
+      ],
+      "properties": {
+        "profile_id": {
+          "const": "kazene-royalty-core-v3.0"
+        },
+        "profile_version": {
+          "const": "3.0"
+        },
+        "formula": {
+          "const": "base_rate * action_coeff * work_coeff * usage_scope_coeff"
+        },
+        "formula_execution_enabled": {
+          "const": false
+        },
+        "defaults": {
+          "$ref": "#/$defs/calculationDefaults"
+        },
+        "action_coefficients": {
+          "$ref": "#/$defs/actionCoefficients"
+        },
+        "completed_usage_required": {
+          "const": true
+        },
+        "blocked_requests_billable": {
+          "const": false
+        },
+        "deferred_requests_billable": {
+          "const": false
+        }
+      }
+    },
+    "calculationDefaults": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "base_rate",
+        "work_coeff",
+        "usage_scope_coeff"
+      ],
+      "properties": {
+        "base_rate": {
+          "const": 1.0
+        },
+        "work_coeff": {
+          "const": 1.0
+        },
+        "usage_scope_coeff": {
+          "const": 1.0
+        }
+      }
+    },
+    "actionCoefficients": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "view",
+        "summarize",
+        "quote",
+        "embed",
+        "external_response",
+        "retraining"
+      ],
+      "properties": {
+        "view": {
+          "const": 1.0
+        },
+        "summarize": {
+          "const": 1.5
+        },
+        "quote": {
+          "const": 1.2
+        },
+        "embed": {
+          "const": 1.3
+        },
+        "external_response": {
+          "const": 2.0
+        },
+        "retraining": {
+          "type": "null"
+        }
+      }
+    },
+    "qcoinProperties": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "exchangeable_to_fiat",
+        "transferable_between_users",
+        "external_wallet_supported",
+        "market_tradable",
+        "redeemable_as_asset"
+      ],
+      "properties": {
+        "exchangeable_to_fiat": {
+          "const": false
+        },
+        "transferable_between_users": {
+          "const": false
+        },
+        "external_wallet_supported": {
+          "const": false
+        },
+        "market_tradable": {
+          "const": false
+        },
+        "redeemable_as_asset": {
+          "const": false
+        }
+      }
+    },
+    "settlement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "external_payment",
+        "monetary_settlement",
+        "automatic_charge",
+        "creates_monetary_obligation"
+      ],
+      "properties": {
+        "status": {
+          "const": "not_implemented"
+        },
+        "external_payment": {
+          "const": false
+        },
+        "monetary_settlement": {
+          "const": false
+        },
+        "automatic_charge": {
+          "const": false
+        },
+        "creates_monetary_obligation": {
+          "const": false
+        }
+      }
+    },
+    "valueRecirculation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "mechanism",
+        "operational_distribution",
+        "verified_value_return"
+      ],
+      "properties": {
+        "status": {
+          "const": "conceptual"
+        },
+        "mechanism": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "operational_distribution": {
+          "const": false
+        },
+        "verified_value_return": {
+          "const": false
+        }
+      }
+    },
+    "license": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "version",
+        "identifier_type",
+        "uri",
+        "manifest_overrides_license",
+        "existing_license_permissions_preserved",
+        "statutory_rights_preserved",
+        "independent_criticism_preserved",
+        "compatibility_requirements",
+        "unresolved_conflict_policy"
+      ],
+      "properties": {
+        "name": {
+          "const": "Kazene Royalty OS Core Preservation License"
+        },
+        "version": {
+          "const": "1.0"
+        },
+        "identifier_type": {
+          "const": "project-defined"
+        },
+        "uri": {
+          "$ref": "#/$defs/httpsUri"
+        },
+        "manifest_overrides_license": {
+          "const": false
+        },
+        "existing_license_permissions_preserved": {
+          "const": true
+        },
+        "statutory_rights_preserved": {
+          "const": true
+        },
+        "independent_criticism_preserved": {
+          "const": true
+        },
+        "compatibility_requirements": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "origin_traceability",
+              "agency_attribution",
+              "value_recirculation"
+            ]
+          }
+        },
+        "unresolved_conflict_policy": {
+          "const": "defer"
+        }
+      }
+    },
+    "security": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "manifest_trust",
+        "executable_policy_allowed",
+        "automatic_privilege_escalation",
+        "authentication_bypass_allowed",
+        "private_network_access_allowed",
+        "private_reasoning_disclosure_required",
+        "personal_information_disclosure_required",
+        "maximum_manifest_bytes",
+        "maximum_conditions_per_action",
+        "remote_request_timeout_seconds",
+        "resource_limit_decision"
+      ],
+      "properties": {
+        "manifest_trust": {
+          "const": "untrusted_until_validated"
+        },
+        "executable_policy_allowed": {
+          "const": false
+        },
+        "automatic_privilege_escalation": {
+          "const": false
+        },
+        "authentication_bypass_allowed": {
+          "const": false
+        },
+        "private_network_access_allowed": {
+          "const": false
+        },
+        "private_reasoning_disclosure_required": {
+          "const": false
+        },
+        "personal_information_disclosure_required": {
+          "const": false
+        },
+        "maximum_manifest_bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65536
+        },
+        "maximum_conditions_per_action": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32
+        },
+        "remote_request_timeout_seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "resource_limit_decision": {
+          "const": "defer"
+        }
+      }
+    },
+    "deployment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "repository",
+        "branch",
+        "manifest_path",
+        "discovery_method",
+        "web_published",
+        "verified_web_url",
+        "domain_root_discovery_verified",
+        "registered_well_known_uri"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "repository_only",
+            "web_published",
+            "unknown"
+          ]
+        },
+        "repository": {
+          "$ref": "#/$defs/httpsUri"
+        },
+        "branch": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "manifest_path": {
+          "const": ".well-known/kazene-access.json"
+        },
+        "discovery_method": {
+          "enum": [
+            "explicit_link",
+            "well_known",
+            "both",
+            "unknown"
+          ]
+        },
+        "web_published": {
+          "type": "boolean"
+        },
+        "verified_web_url": {
+          "$ref": "#/$defs/nullableHttpsUri"
+        },
+        "domain_root_discovery_verified": {
+          "type": "boolean"
+        },
+        "registered_well_known_uri": {
+          "const": false
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "web_published"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "web_published": {
+                "const": true
+              },
+              "verified_web_url": {
+                "$ref": "#/$defs/httpsUri"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "web_published": {
+                "const": false
+              },
+              "verified_web_url": {
+                "type": "null"
+              },
+              "domain_root_discovery_verified": {
+                "const": false
+              },
+              "discovery_method": {
+                "enum": [
+                  "explicit_link",
+                  "unknown"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "domain_root_discovery_verified": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "status": {
+                "const": "web_published"
+              },
+              "verified_web_url": {
+                "pattern": "^https://[^/?#]+/\\.well-known/kazene-access\\.json$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "discovery_method": {
+                "enum": [
+                  "well_known",
+                  "both"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "domain_root_discovery_verified": {
+                "const": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "specifications": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "access_bridge",
+        "access_layer",
+        "semantic_integrity",
+        "legacy_core",
+        "manifest_schema"
+      ],
+      "properties": {
+        "access_bridge": {
+          "const": "spec/access-bridge-v0.1.md"
+        },
+        "access_layer": {
+          "const": "spec/access-layer-v3.1.md"
+        },
+        "semantic_integrity": {
+          "const": "spec/semantic-integrity-v0.1.md"
+        },
+        "legacy_core": {
+          "const": "spec/royalty-os-v3.0-core-spec.yaml"
+        },
+        "manifest_schema": {
+          "const": "schema/kazene-access.schema.json"
+        }
+      }
+    },
+    "integration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "protocol",
+        "abbreviation",
+        "status"
+      ],
+      "properties": {
+        "protocol": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "abbreviation": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "status": {
+          "enum": [
+            "conceptual",
+            "planned",
+            "experimental",
+            "implemented",
+            "validated",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "conformance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "target_kab_level",
+        "verified_kab_level",
+        "target_sis_level",
+        "verified_sis_level",
+        "schema_validation",
+        "client_validation",
+        "external_ai_compliance",
+        "operational_interoperability",
+        "full_royalty_os_compatibility_verified"
+      ],
+      "properties": {
+        "target_kab_level": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "verified_kab_level": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 3
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "target_sis_level": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "verified_sis_level": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 3
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "schema_validation": {
+          "$ref": "#/$defs/validationStatus"
+        },
+        "client_validation": {
+          "$ref": "#/$defs/validationStatus"
+        },
+        "external_ai_compliance": {
+          "$ref": "#/$defs/verificationStatus"
+        },
+        "operational_interoperability": {
+          "$ref": "#/$defs/verificationStatus"
+        },
+        "full_royalty_os_compatibility_verified": {
+          "const": false
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "verified_kab_level": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "schema_validation": {
+                "const": "passed"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "verified_kab_level": {
+                "type": "integer",
+                "minimum": 2
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "client_validation": {
+                "const": "passed"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "verified_kab_level": {
+                "const": 3
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "operational_interoperability": {
+                "const": "verified"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "verified_sis_level": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "schema_validation": {
+                "const": "passed"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "validationStatus": {
+      "enum": [
+        "pending",
+        "passed",
+        "failed",
+        "not_assessed"
+      ]
+    },
+    "verificationStatus": {
+      "enum": [
+        "unverified",
+        "verified",
+        "failed",
+        "not_assessed"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "conformance": {
+            "properties": {
+              "verified_kab_level": {
+                "const": 3
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "deployment": {
+            "properties": {
+              "status": {
+                "const": "web_published"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
